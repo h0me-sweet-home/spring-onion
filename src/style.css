@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background-color: #14644e;
+  background-image: linear-gradient(90deg, #f4ffd50a 50%, transparent 50%),
+                    linear-gradient(#f4ffd50a 50%, transparent 50%);
+  background-size: 48px 48px;
+  font-family: system-ui, Thonburi, 'Leelawadee UI', sans-serif;
+  color: #223b30;
+}
+
+main { width: min(100%, 440px); }
+
+.bill {
+  --paper: #fffdf3;
+  position: relative;
+  padding: 24px clamp(18px, 5vw, 32px);
+  background: var(--paper);
+  box-shadow: 0 8px 20px #0b352b55;
+}
+
+.bill::before, .bill::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% - 1px);
+  height: 8px;
+  background: linear-gradient(135deg, var(--paper) 50%, transparent 51%) 0 0/14px 14px,
+              linear-gradient(-135deg, var(--paper) 50%, transparent 51%) 0 0/14px 14px;
+}
+
+.bill::before { top: -7px; transform: rotate(180deg); }
+
+header, .order, #feedback div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+header { color: #124b39; }
+header img { width: clamp(40px, 13vw, 64px); height: auto; }
+h1 { font-size: clamp(22px, 6vw, 30px); line-height: 1.25; margin: 0; }
+.brand { font: bold 12px monospace; text-transform: uppercase; letter-spacing: .12em; }
+
+.stamp {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 2px solid;
+  border-radius: 5px;
+  color: #ac3f26;
+  font-size: 14px;
+  font-weight: bold;
+  transform: rotate(5deg);
+}
+
+.order {
+  margin: 20px 0;
+  border-block: 1px dashed #899389;
+  padding: 13px 0;
+}
+
+.order span, h2 { font-size: 14px; color: #4c675b; margin: 0; }
+p { font-size: 18px; line-height: 1.75; margin: 6px 0 18px; }
+footer { padding-top: 17px; border-top: 1px dashed #899389; text-align: center; font-weight: bold; }
+
+#feedback { margin-top: 24px; color: #fffdf3; }
+#feedback a { background: #ffde87; color: #183b30; padding: 9px 14px; border-radius: 6px; font-weight: bold; }
+#feedback a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#viewport { font: bold 15px monospace; }
+#feedback small { display: block; margin-top: 8px; }

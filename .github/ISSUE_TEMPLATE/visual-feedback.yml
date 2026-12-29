@@ -1,0 +1,34 @@
+name: แจ้งแก้หน้าจอ
+description: วางภาพ ระบุจุดที่อยากให้แก้ แล้วบอกว่าควรเป็นอย่างไร
+title: "[UI] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issue และไฟล์แนบเป็นสาธารณะ** ใช้บิลสมมติเท่านั้น ปิดทับข้อมูลส่วนตัวก่อนอัปโหลด
+        ถ้าหลายจุดตรวจรับแยกกันได้ ให้แยก Issue เพื่อให้ติดตามแต่ละจุดได้
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: ภาพหรือจุดที่พบปัญหา
+      description: วางภาพด้วย ⌘V หรือ Ctrl+V ลากไฟล์มาวาง หรือบอกชื่อหน้ากับตำแหน่งแทนภาพได้
+      placeholder: เช่น หน้าบิลบนมือถือ ตราประทับด้านขวาทับชื่อร้าน
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: อยากให้แก้เป็นอย่างไร
+      placeholder: เช่น อ่านชื่อร้านได้ครบโดยไม่ต้องซูม และตราประทับไม่ทับตัวหนังสือ
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: ขนาดหน้าจอที่ทดสอบ
+      placeholder: 390 × 844 px
+  - type: textarea
+    id: context
+    attributes:
+      label: วิธีทำให้เจออีกครั้ง อุปกรณ์ หรือหมายเลข PR (ถ้ามี)
+      placeholder: เช่น Safari บน iPhone เปิด Preview ของ PR #12 แล้วหมุนจอเป็นแนวนอน

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.wrangler/
+.env*
+.dev.vars*
+.DS_Store
+
+# Local reference photo, not a site asset.
+/939739040_122143196961025039_1418433737954491248_n.jpg
