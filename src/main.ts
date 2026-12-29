@@ -1,3 +1,4 @@
+import './play'
 import { visualFeedback } from './feedback'
 
 const panel = document.querySelector<HTMLElement>('#feedback')!
