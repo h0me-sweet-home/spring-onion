@@ -2,8 +2,9 @@
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ร้านต้นหอม · Spring Onion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#105843" />
+    <title>ร้านต้นหอม · เกมพิมพ์ตามบิล</title>
     <link rel="icon" href="/src/onion.svg" />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
@@ -17,21 +18,67 @@
             <h1>ร้านต้นหอม</h1>
             <span class="brand" lang="en">Spring Onion</span>
           </div>
-          <span class="stamp">บิลทดลอง</span>
+          <span class="stamp" id="stamp">พิมพ์ตามบิล</span>
         </header>
-        <div class="order">
-          <strong>1 × ข้าวผัดหมู</strong>
-          <span>ซื้อกลับบ้าน</span>
-        </div>
-        <section>
-          <h2>หมายเหตุถึงร้าน</h2>
-          <p>ไม่ใส่ต้นหอมนะคะ วันนี้หนูได้งานแล้วค่ะ ตอนรู้ผลก็เผลอกดเข้าไปในแชตเขา ถึงนึกได้ว่าเราไม่ได้คุยกันแล้ว เลยขอบอกพี่แทนนะคะ</p>
-          <p>อ้อ ขอเพิ่มไข่ดาวอีกฟองด้วยค่ะ ฉลองหน่อย</p>
+
+        <section id="play" aria-label="เกมพิมพ์ตามบิล">
+          <div class="row controls">
+            <div role="group" aria-label="โหมดการเล่น" class="modes">
+              <button id="minute" aria-pressed="true">60 วินาที</button>
+              <button id="whole" aria-pressed="false">ทั้งใบ</button>
+            </div>
+            <div class="clock">
+              <span id="timer-label">เหลือเวลา</span>
+              <span role="timer" id="timer" aria-labelledby="timer-label">01:00</span>
+            </div>
+          </div>
+
+          <div class="row prompt-label">
+            <label for="typing">หมายเหตุถึงร้าน</label>
+            <span id="hint"><span id="direction">ตัวถัดไป</span> <kbd id="key"></kbd></span>
+          </div>
+          <div id="prompt" lang="th"></div>
+          <input id="typing" lang="th" type="text" dir="ltr" autocomplete="off" spellcheck="false"
+            autocapitalize="off" autocorrect="off" aria-describedby="hint message"
+            placeholder="พิมพ์ที่นี่เพื่อเริ่มจับเวลา" />
+          <div class="row stats">
+            <span id="message" role="status"></span>
+            <span>ถูก <b id="correct">0</b><span id="total"></span> ตัว</span>
+            <span>แม่น <b id="accuracy">—</b></span>
+            <button class="reset" id="reset">
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v5h5M3 8a7 7 0 1 1 .8 6" />
+              </svg>เริ่มใหม่
+            </button>
+          </div>
         </section>
-        <footer>กำลังเตรียมเปิดร้าน</footer>
+
+        <section id="result" tabindex="-1" aria-labelledby="round-end" hidden>
+          <h2 id="round-end"></h2>
+          <p id="story"></p>
+          <dl>
+            <div><dt>ตัว/นาที</dt><dd id="speed"></dd></div>
+            <div><dt>แม่นยำ</dt><dd id="final-accuracy"></dd></div>
+            <div><dt>ตัวที่ถูก</dt><dd id="final-correct"></dd></div>
+            <div><dt>เวลาที่ใช้</dt><dd id="elapsed"></dd></div>
+          </dl>
+          <div class="row actions">
+            <button id="again">พิมพ์อีกครั้ง</button>
+            <button id="switch"></button>
+          </div>
+        </section>
+
+        <footer>
+          <details>
+            <summary>วิธีเล่นและนับคะแนน</summary>
+            <p>เลือกแข่ง 60 วินาที หรือจับเวลาจนพิมพ์ครบทั้งใบ พิมพ์ตามแถบสีเหลืองเพื่อเริ่ม ถ้าพิมพ์ผิดให้ลบกลับไปแก้ เว้นวรรคหนึ่งครั้งระหว่างย่อหน้า ไม่ต้องกด Enter หากต้องการเปลี่ยนโหมดระหว่างเล่น ให้กดเริ่มใหม่ก่อน</p>
+            <p>นับอักขระที่ถูกต่อเนื่องจากต้นบิล รวมสระ วรรณยุกต์ และช่องว่างอย่างละหนึ่งตัว ความเร็วคิดจากจำนวนนี้หารด้วยเวลาที่ใช้เป็นนาที ความแม่นยำคิดจากตัวที่พิมพ์ถูกในขณะนั้นเทียบกับที่พิมพ์ทั้งหมด การลบไม่นับเป็นการพิมพ์</p>
+          </details>
+          <span class="barcode" aria-hidden="true"></span>
+        </footer>
       </article>
       <aside id="feedback" aria-label="ทดสอบหน้าจอ" hidden>
-        <div>
+        <div class="row">
           <span id="viewport"></span>
           <a id="report" target="_blank" rel="noopener noreferrer">แจ้งแก้ UI บน GitHub ↗</a>
         </div>
